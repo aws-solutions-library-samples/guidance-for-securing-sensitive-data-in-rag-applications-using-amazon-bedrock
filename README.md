@@ -63,7 +63,7 @@ You are responsible for the cost of the AWS services used while running this Gui
 
 Refer to the pricing webpage for each AWS service used in this Guidance.
 
-We recommend creating a [budget](https://alpha-docs-aws.amazon.com/awsaccountbilling/latest/aboutv2/budgets-create.html){:target="_blank"} through [AWS Cost Explorer](http://aws.amazon.com/aws-cost-management/aws-cost-explorer/){:target="_blank"} to help manage costs. Prices are subject to change. For full details, refer to the pricing webpage for each AWS service used in this Guidance.
+We recommend creating a [budget](https://alpha-docs-aws.amazon.com/awsaccountbilling/latest/aboutv2/budgets-create.html) through [AWS Cost Explorer](http://aws.amazon.com/aws-cost-management/aws-cost-explorer/) to help manage costs. Prices are subject to change. For full details, refer to the pricing webpage for each AWS service used in this Guidance.
 
 ### Sample cost table
 
@@ -87,11 +87,11 @@ The following table provides a sample cost breakdown for deploying this Guidance
 
 Before you deploy this Guidance, ensure that you have the following:
 
-- An [AWS account](https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/){:target="_blank"} with administrator permissions
-- [Python](https://www.python.org/downloads/){:target="_blank"} version 3.10.16 or later installed on your local machine
-- [AWS Cloud Development Kit (CDK) CLI](https://docs.aws.amazon.com/cdk/v2/guide/cli.html){:target="_blank"} version 2.1005.0 or later installed
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/){:target="_blank"} installed and running (required for custom CDK constructs)
-- [Amazon Macie](https://docs.aws.amazon.com/macie/latest/user/getting-started.html){:target="_blank"} enabled in your AWS account
+- An [AWS account](https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/) with administrator permissions
+- [Python](https://www.python.org/downloads/) version 3.10.16 or later installed on your local machine
+- [AWS Cloud Development Kit (CDK) CLI](https://docs.aws.amazon.com/cdk/v2/guide/cli.html) version 2.1005.0 or later installed
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running (required for custom CDK constructs)
+- [Amazon Macie](https://docs.aws.amazon.com/macie/latest/user/getting-started.html) enabled in your AWS account
 - Model access enabled in Amazon Bedrock for:
   - Anthropic Claude (Text and Text & Vision generation models)
   - Amazon Titan Text Embedding V2 (Embedding Model)
@@ -228,15 +228,11 @@ The `cdk destroy` command will delete all deployed resources including S3 bucket
 
 ## Resources
 
-Amazon Bedrock Documentation{:target="_blank"} - Provides detailed information about Amazon Bedrock services and capabilities.
-
-Amazon Bedrock Knowledge Bases{:target="_blank"} - Explains how to create and manage knowledge bases for RAG applications.
-
-Amazon Bedrock Guardrails{:target="_blank"} - Describes how to implement safeguards in your generative AI applications.
-
-Bedrock Guardrails sensitive information filters{:target="_blank"} - Information about configuring sensitive data filters in Bedrock Guardrails.
-
-OWASP Top 10 for Large Language Model Applications{:target="_blank"} - Provides information about security risks associated with generative AI applications.
+- [Amazon Bedrock Documentation](https://docs.aws.amazon.com/bedrock/) - Provides detailed information about Amazon Bedrock services and capabilities.
+- [Amazon Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) - Explains how to create and manage knowledge bases for RAG applications.
+- [Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) - Describes how to implement safeguards in your generative AI applications.
+- [Bedrock Guardrails sensitive information filters](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html) - Information about configuring sensitive data filters in Bedrock Guardrails.
+- [OWASP Top 10 for Large Language Model Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) - Provides information about security risks associated with generative AI applications.
 
 ## Notices
 
@@ -244,5 +240,5 @@ OWASP Top 10 for Large Language Model Applications{:target="_blank"} - Provides 
 
 ## Authors
 
-Praveen Chamarti - Sr AI/ML Specialist
-Srikanth Reddy - Sr AI/ML Specialist
+- Praveen Chamarti - Sr AI/ML Specialist
+- Srikanth Reddy - Sr AI/ML Specialist
