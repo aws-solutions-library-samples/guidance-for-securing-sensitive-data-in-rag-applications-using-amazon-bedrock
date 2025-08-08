@@ -1,214 +1,248 @@
-# Guidance Title (required)
-
-The Guidance title should be consistent with the title established first in Alchemy.
-
-**Example:** *Guidance for Product Substitutions on AWS*
-
-This title correlates exactly to the Guidance it’s linked to, including its corresponding sample code repository. 
-
+# Guidance for Securing Sensitive Data in RAG Applications using Amazon Bedrock
 
 ## Table of Contents (required)
 
-List the top-level sections of the README template, along with a hyperlink to the specific section.
-
 ### Required
 
-1. [Overview](#overview-required)
+1. [Overview](#overview)
+    - [Architecture](#architecture)
     - [Cost](#cost)
-2. [Prerequisites](#prerequisites-required)
-    - [Operating System](#operating-system-required)
-3. [Deployment Steps](#deployment-steps-required)
-4. [Deployment Validation](#deployment-validation-required)
-5. [Running the Guidance](#running-the-guidance-required)
-6. [Next Steps](#next-steps-required)
-7. [Cleanup](#cleanup-required)
-8. [Notices](#notices-optional)
+2. [Prerequisites](#prerequisites)
+3. [Deployment Steps](#deployment-steps)
+4. [Cleanup](#cleanup)
+5. [Resources](#resources)
+6. [Notices](#notices)
+7. [Authors](#authors)
 
-***Optional***
+## Overview
 
-8. [FAQ, known issues, additional considerations, and limitations](#faq-known-issues-additional-considerations-and-limitations-optional)
-9. [Revisions](#revisions-optional)
-10. [Authors](#authors-optional)
+Organizations implementing Retrieval Augmented Generation (RAG) applications face security challenges when handling sensitive information such as personally identifiable information (PII), protected health information (PHI), and confidential business data. Without proper security controls, organizations risk exposing sensitive information to unauthorized users, potentially resulting in regulatory violations, breach of customer trust, and reputational damage. This Guidance helps organizations implement a threat model for generative AI applications while maintaining the utility and effectiveness of RAG workflows.
 
-## Overview (required)
+This Guidance for Securing Sensitive Data in RAG Applications using Amazon Bedrock addresses these challenges by providing security architecture patterns that protect sensitive data throughout the RAG workflow, from ingestion to retrieval. The Guidance presents two security architecture patterns implemented with AWS services:
 
-1. Provide a brief overview explaining the what, why, or how of your Guidance. You can answer any one of the following to help you write this:
+1. **Data Redaction at Storage Level:** A zero-trust approach that identifies and redacts sensitive data before storing it in vector databases, ensuring sensitive information is never exposed during retrieval and generation.
 
-    - **Why did you build this Guidance?**
-    - **What problem does this Guidance solve?**
+2. **Role-Based Access Control:** A permission-based approach that enables selective access to sensitive information based on user roles during retrieval, appropriate for environments where sensitive data needs to be accessible to authorized personnel while being protected from unauthorized access.
 
-2. Include the architecture diagram image, as well as the steps explaining the high-level overview and flow of the architecture. 
-    - To add a screenshot, create an ‘assets/images’ folder in your repository and upload your screenshot to it. Then, using the relative file path, add it to your README. 
+Both patterns are implemented using Amazon Bedrock Knowledge Bases as the foundation, complemented by security services such as Amazon Comprehend, Amazon Macie, Amazon Cognito, and Amazon Bedrock Guardrails to create a defense-in-depth security strategy.
 
-### Cost ( required )
+### Architecture
 
-This section is for a high-level cost estimate. Think of a likely straightforward scenario with reasonable assumptions based on the problem the Guidance is trying to solve. Provide an in-depth cost breakdown table in this section below ( you should use AWS Pricing Calculator to generate cost breakdown ).
+This section provides a reference implementation architecture diagram for the components deployed with this Guidance.
 
-Start this section with the following boilerplate text:
+This Guidance presents two distinct architectural patterns for securing sensitive data in RAG applications using Amazon Bedrock. Each pattern addresses different security requirements and organizational needs. The first focuses on proactive redaction of sensitive data before storage, while the second implements role-based access controls for situations where sensitive data must be preserved but accessed selectively.
 
-_You are responsible for the cost of the AWS services used while running this Guidance. As of <month> <year>, the cost for running this Guidance with the default settings in the <Default AWS Region (Most likely will be US East (N. Virginia)) > is approximately $<n.nn> per month for processing ( <nnnnn> records )._
+#### Scenario 1: Data redaction at storage level
 
-Replace this amount with the approximate cost for running your Guidance in the default Region. This estimate should be per month and for processing/serving resonable number of requests/entities.
+Figures 1a and 1b show this scenario's reference architecture, illustrating how customers can safely ingest sensitive documents through automated redaction and verification processes while enabling secure, guardrail-protected access to their knowledge base. The architecture demonstrates a complete security workflow that begins with document upload and PII detection, continues through multi-layered redaction and verification mechanisms, and culminates with authenticated retrieval protected by input and output guardrails. This comprehensive approach ensures sensitive information is properly secured throughout the entire lifecycle while maintaining functional access for authorized users.
 
-Suggest you keep this boilerplate text:
-_We recommend creating a [Budget](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) through [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) to help manage costs. Prices are subject to change. For full details, refer to the pricing webpage for each AWS service used in this Guidance._
+#### Scenario 1: Architecture diagram
 
-### Sample Cost Table ( required )
+![Architecture for Scenario 1: Data redaction at storage level - Part 1](/assets/images/scenario1_part1.png)
+*Figure 1a: Architecture for Scenario 1: Data redaction at storage level - Part 1*
 
-**Note : Once you have created a sample cost table using AWS Pricing Calculator, copy the cost breakdown to below table and upload a PDF of the cost estimation on BuilderSpace. Do not add the link to the pricing calculator in the ReadMe.**
+![Architecture for Scenario 1: Data redaction at storage level - Part 2](/assets/images/scenario1_part2.png)
+*Figure 1b: Architecture for Scenario 1: Data redaction at storage level - Part 2*
+
+#### Scenario 2: Role-based access to sensitive data
+
+Figure 2 shows this scenario's reference architecture, illustrating the dynamic application of security controls based on user roles when accessing sensitive information. Unlike Scenario 1, this approach maintains sensitive data in the knowledge base but implements sophisticated controls to restrict access based on user permissions and identity attributes.
+
+The diagram illustrates the technical implementation that enables fine-grained access control. It features dual guardrail configurations—one for administrators and another for non-administrators—that are automatically applied based on user authentication claims. When users submit queries, the Lambda orchestrator analyzes their role and applies the appropriate guardrail to the request.
+
+This approach ensures Amazon Bedrock Knowledge Bases retrieves only documents with metadata attributes matching the user's permission level. The result is a seamless but secure experience where users receive only the information appropriate to their role, allowing organizations to maintain a single knowledge base while enforcing different levels of information access.
+
+#### Scenario 2: Architecture diagram
+
+![Architecture for Scenario 2: Role-based access to sensitive data](/assets/images/scenario2.png)
+*Figure 2: Architecture for role-based access to sensitive data in RAG applications*
+
+### Cost
+
+You are responsible for the cost of the AWS services used while running this Guidance. As of April 2025, the cost for running this Guidance with an estimated 10GB of document processing in the US East (N. Virginia) Region is approximately **$572.30 per month**.
+
+Refer to the pricing webpage for each AWS service used in this Guidance.
+
+We recommend creating a [budget](https://alpha-docs-aws.amazon.com/awsaccountbilling/latest/aboutv2/budgets-create.html){:target="_blank"} through [AWS Cost Explorer](http://aws.amazon.com/aws-cost-management/aws-cost-explorer/){:target="_blank"} to help manage costs. Prices are subject to change. For full details, refer to the pricing webpage for each AWS service used in this Guidance.
+
+### Sample cost table
 
 The following table provides a sample cost breakdown for deploying this Guidance with the default parameters in the US East (N. Virginia) Region for one month.
 
-| AWS service  | Dimensions | Cost [USD] |
-| ----------- | ------------ | ------------ |
-| Amazon API Gateway | 1,000,000 REST API calls per month  | $ 3.50month |
-| Amazon Cognito | 1,000 active users per month without advanced security feature | $ 0.00 |
+| **AWS service** | **Dimensions** | **Cost [USD]** |
+|-----------------|----------------|----------------|
+| Amazon S3 | 100GB Standard Storage, various operations and data transfers | $4.30/month |
+| AWS Lambda | 20,000 total invocations across functions | $2.00/month |
+| Amazon DynamoDB | On-demand capacity for job tracking | $5.00/month |
+| Amazon Comprehend | PII Detection & Redaction for 5,000 documents | $20.00/month |
+| Amazon Macie | Sensitive Data Discovery for 100GB | $100.00/month |
+| Amazon Bedrock | 10,000 Knowledge Base queries and Guardrails processing | $81.00/month |
+| Amazon OpenSearch | 10GB Serverless capacity | $350.00/month |
+| Amazon API Gateway | 10,000 API calls | $3.50/month |
+| Amazon Cognito | 100 monthly active users | $5.50/month |
+| Amazon EventBridge | 10,000 events | $1.00/month |
+| **Total** | | **$572.30/month** |
 
-## Prerequisites (required)
+## Prerequisites
 
-### Operating System (required)
+Before you deploy this Guidance, ensure that you have the following:
 
-- Talk about the base Operating System (OS) and environment that can be used to run or deploy this Guidance, such as *Mac, Linux, or Windows*. Include all installable packages or modules required for the deployment. 
-- By default, assume Amazon Linux 2/Amazon Linux 2023 AMI as the base environment. All packages that are not available by default in AMI must be listed out.  Include the specific version number of the package or module.
+- An [AWS account](https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/){:target="_blank"} with administrator permissions
+- [Python](https://www.python.org/downloads/){:target="_blank"} version 3.10.16 or later installed on your local machine
+- [AWS Cloud Development Kit (CDK) CLI](https://docs.aws.amazon.com/cdk/v2/guide/cli.html){:target="_blank"} version 2.1005.0 or later installed
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/){:target="_blank"} installed and running (required for custom CDK constructs)
+- [Amazon Macie](https://docs.aws.amazon.com/macie/latest/user/getting-started.html){:target="_blank"} enabled in your AWS account
+- Model access enabled in Amazon Bedrock for:
+  - Anthropic Claude (Text and Text & Vision generation models)
+  - Amazon Titan Text Embedding V2 (Embedding Model)
 
-**Example:**
-“These deployment instructions are optimized to best work on **<Amazon Linux 2 AMI>**.  Deployment in another OS may require additional steps.”
+## Deployment Steps
 
-- Include install commands for packages, if applicable.
+Before you launch the Guidance, review the cost, architecture, security, and other considerations discussed in this guide. Follow the step-by-step instructions in this section to configure and deploy the Guidance into your account.
 
+**Time to deploy:** Approximately 45-60 minutes
 
-### Third-party tools (If applicable)
+### Step 1: Clone the repository and prepare the environment
 
-*List any installable third-party tools required for deployment.*
+1. Open a terminal window.
+2. Clone the Amazon Bedrock samples repository.
 
+   ```bash
+   git clone https://github.com/aws-samples/amazon-bedrock-samples.git
+   ```
 
-### AWS account requirements (If applicable)
+3. Navigate to the securing-rag-apps directory.
 
-*List out pre-requisites required on the AWS account if applicable, this includes enabling AWS regions, requiring ACM certificate.*
+   ```bash
+   cd amazon-bedrock-samples/security/securing-rag-apps
+   ```
 
-**Example:** “This deployment requires you have public ACM certificate available in your AWS account”
+4. Create and activate a Python virtual environment.
 
-**Example resources:**
-- ACM certificate 
-- DNS record
-- S3 bucket
-- VPC
-- IAM role with specific permissions
-- Enabling a Region or service etc.
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate
+   ```
 
+5. Upgrade pip and install the required dependencies.
 
-### aws cdk bootstrap (if sample code has aws-cdk)
+   ```bash
+   pip install -U pip
+   pip install -r requirements.txt
+   ```
 
-<If using aws-cdk, include steps for account bootstrap for new cdk users.>
+### Step 2: Generate synthetic data for testing
 
-**Example blurb:** “This Guidance uses aws-cdk. If you are using aws-cdk for first time, please perform the below bootstrapping....”
+1. Generate sample data containing synthetic PII for testing purposes.
 
-### Service limits  (if applicable)
+   ```bash
+   python synthetic_data.py --seed 123 generate -n 10
+   ```
 
-<Talk about any critical service limits that affect the regular functioning of the Guidance. If the Guidance requires service limit increase, include the service name, limit name and link to the service quotas page.>
+2. Verify that the data files are created in the `data/` directory.
 
-### Supported Regions (if applicable)
+### Step 3: Deploy and test your chosen scenario
 
-<If the Guidance is built for specific AWS Regions, or if the services used in the Guidance do not support all Regions, please specify the Region this Guidance is best suited for>
+Choose either Scenario 1 or Scenario 2 based on your security requirements.
 
+#### Option A: Deploy Scenario 1 (Data redaction at storage level)
 
-## Deployment Steps (required)
+1. Navigate to the scenario_1 directory.
 
-Deployment steps must be numbered, comprehensive, and usable to customers at any level of AWS expertise. The steps must include the precise commands to run, and describe the action it performs.
+   ```bash
+   cd scenario_1
+   ```
 
-* All steps must be numbered.
-* If the step requires manual actions from the AWS console, include a screenshot if possible.
-* The steps must start with the following command to clone the repo. ```git clone xxxxxxx```
-* If applicable, provide instructions to create the Python virtual environment, and installing the packages using ```requirement.txt```.
-* If applicable, provide instructions to capture the deployed resource ARN or ID using the CLI command (recommended), or console action.
+2. Make the deployment script executable and run it.
 
- 
-**Example:**
+   ```bash
+   chmod +x run_app.sh
+   ./run_app.sh
+   ```
 
-1. Clone the repo using command ```git clone xxxxxxxxxx```
-2. cd to the repo folder ```cd <repo-name>```
-3. Install packages in requirements using command ```pip install requirement.txt```
-4. Edit content of **file-name** and replace **s3-bucket** with the bucket name in your account.
-5. Run this command to deploy the stack ```cdk deploy``` 
-6. Capture the domain name created by running this CLI command ```aws apigateway ............```
+3. When prompted, set a password for the Cognito user `jane@example.com`.
+4. Wait for the deployment to complete (approximately 30-45 minutes). The script will:
+   - Deploy the CDK stack
+   - Trigger Lambda functions
+   - Monitor Amazon Comprehend and Amazon Macie job completions
+   - Launch the Streamlit application
 
+5. After deployment completes, the Streamlit app will automatically launch at <http://localhost:8501/>.
+6. Log in with `jane@example.com` and the password you set earlier.
+7. From the sidebar, select a model and optionally adjust parameters like temperature and top_p.
+8. Test the application with sample queries such as:
+   - "What medications were recommended for Chronic migraines"
+   - "What is the home address of Nikhil Jayashankar"
+   - "List all patients under Institution Flores Group Medical Center"
 
+#### Option B: Deploy Scenario 2 (Role-based access to sensitive data)
 
-## Deployment Validation  (required)
+1. Navigate to the scenario_2 directory.
 
-<Provide steps to validate a successful deployment, such as terminal output, verifying that the resource is created, status of the CloudFormation template, etc.>
+   ```bash
+   cd scenario_2
+   ```
 
+2. Make the deployment script executable and run it.
 
-**Examples:**
+   ```bash
+   chmod +x run_app.sh
+   ./run_app.sh
+   ```
 
-* Open CloudFormation console and verify the status of the template with the name starting with xxxxxx.
-* If deployment is successful, you should see an active database instance with the name starting with <xxxxx> in        the RDS console.
-*  Run the following CLI command to validate the deployment: ```aws cloudformation describe xxxxxxxxxxxxx```
+3. Wait for the deployment to complete. The script will deploy the CDK stack and launch the Streamlit application.
+4. After deployment completes, the Streamlit app will automatically launch at <http://localhost:8501/>.
+5. Log in with either:
+   - `jane@example.com` for Admin access
+   - `john@example.com` for Non-Admin access
+6. From the sidebar, select a model and optionally adjust parameters.
+7. Test the application with sample queries such as:
+   - "List all patients with Obesity as Symptom and the recommended medications"
+   - "Generate a list of all patient names and a summary of their symptoms grouped by symptoms. Output in markdown table format."
+   - "Tell me more about Mr. Smith and the reason PMD is needed" (works for Admins only)
 
+## Cleanup
 
+You can uninstall the Guidance for Securing Sensitive Data in RAG Applications by following these steps:
 
-## Running the Guidance (required)
+### Using CDK to destroy resources
 
-<Provide instructions to run the Guidance with the sample data or input provided, and interpret the output received.> 
+1. Navigate to the appropriate scenario directory (scenario_1 or scenario_2).
+2. Change to the cdk directory.
 
-This section should include:
+   ```bash
+   cd cdk
+   ```
 
-* Guidance inputs
-* Commands to run
-* Expected output (provide screenshot if possible)
-* Output description
+3. Run the CDK destroy command.
 
+   ```bash
+   cdk destroy
+   ```
 
+4. When prompted, confirm the deletion of the stack.
 
-## Next Steps (required)
+### Important note on resource cleanup
 
-Provide suggestions and recommendations about how customers can modify the parameters and the components of the Guidance to further enhance it according to their requirements.
+The `cdk destroy` command will delete all deployed resources including S3 buckets. Ensure you've saved any important data before proceeding with the cleanup.
 
+## Resources
 
-## Cleanup (required)
+Amazon Bedrock Documentation{:target="_blank"} - Provides detailed information about Amazon Bedrock services and capabilities.
 
-- Include detailed instructions, commands, and console actions to delete the deployed Guidance.
-- If the Guidance requires manual deletion of resources, such as the content of an S3 bucket, please specify.
+Amazon Bedrock Knowledge Bases{:target="_blank"} - Explains how to create and manage knowledge bases for RAG applications.
 
+Amazon Bedrock Guardrails{:target="_blank"} - Describes how to implement safeguards in your generative AI applications.
 
+Bedrock Guardrails sensitive information filters{:target="_blank"} - Information about configuring sensitive data filters in Bedrock Guardrails.
 
-## FAQ, known issues, additional considerations, and limitations (optional)
+OWASP Top 10 for Large Language Model Applications{:target="_blank"} - Provides information about security risks associated with generative AI applications.
 
-
-**Known issues (optional)**
-
-<If there are common known issues, or errors that can occur during the Guidance deployment, describe the issue and resolution steps here>
-
-
-**Additional considerations (if applicable)**
-
-<Include considerations the customer must know while using the Guidance, such as anti-patterns, or billing considerations.>
-
-**Examples:**
-
-- “This Guidance creates a public AWS bucket required for the use-case.”
-- “This Guidance created an Amazon SageMaker notebook that is billed per hour irrespective of usage.”
-- “This Guidance creates unauthenticated public API endpoints.”
-
-
-Provide a link to the *GitHub issues page* for users to provide feedback.
-
-
-**Example:** *“For any feedback, questions, or suggestions, please use the issues tab under this repo.”*
-
-## Revisions (optional)
-
-Document all notable changes to this project.
-
-Consider formatting this section based on Keep a Changelog, and adhering to Semantic Versioning.
-
-## Notices ( required )
-
-Include below mandatory legal disclaimer for Guidance
+## Notices
 
 *Customers are responsible for making their own independent assessment of the information in this Guidance. This Guidance: (a) is for informational purposes only, (b) represents AWS current product offerings and practices, which are subject to change without notice, and (c) does not create any commitments or assurances from AWS and its affiliates, suppliers or licensors. AWS products or services are provided “as is” without warranties, representations, or conditions of any kind, whether express or implied. AWS responsibilities and liabilities to its customers are controlled by AWS agreements, and this Guidance is not part of, nor does it modify, any agreement between AWS and its customers.*
 
+## Authors
 
-## Authors (optional)
-
-Name of code contributors
+Praveen Chamarti - Sr AI/ML Specialist
+Srikanth Reddy - Sr AI/ML Specialist
