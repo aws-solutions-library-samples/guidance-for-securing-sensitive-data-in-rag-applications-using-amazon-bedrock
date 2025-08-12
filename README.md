@@ -108,13 +108,13 @@ Before you launch the Guidance, review the cost, architecture, security, and oth
 2. Clone the Amazon Bedrock samples repository.
 
    ```bash
-   git clone https://github.com/aws-samples/amazon-bedrock-samples.git
+   git clone https://github.com/aws-solutions-library-samples/guidance-for-securing-sensitive-data-in-rag-applications-using-amazon-bedrock.git
    ```
 
 3. Navigate to the securing-rag-apps directory.
 
    ```bash
-   cd amazon-bedrock-samples/security/securing-rag-apps
+   cd guidance-for-securing-sensitive-data-in-rag-applications-using-amazon-bedrock
    ```
 
 4. Create and activate a Python virtual environment.
