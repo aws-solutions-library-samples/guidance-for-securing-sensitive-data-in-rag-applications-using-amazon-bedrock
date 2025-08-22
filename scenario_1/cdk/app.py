@@ -5,5 +5,5 @@ import aws_cdk as cdk
 from cdk_pii_scenario1.cdk_pii_scenario1_stack import PiiRedactionStack
 
 app = cdk.App()
-PiiRedactionStack(app, "CdkPiiScenario1Stack")
+PiiRedactionStack(app, "CdkPiiScenario1Stack", description="SO9457")
 app.synth()
